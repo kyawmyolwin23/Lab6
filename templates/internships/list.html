@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Internship Requests</title></head>
+<body>
+  <h1>Internship Requests</h1>
+  <a href="/internships/new/">+ New Internship Request</a>
+  <table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+      <th>ID</th><th>Company</th><th>Position</th><th>Student</th><th>Start</th><th>End</th><th>Status</th><th>Actions</th>
+    </tr>
+    {% for item in internships %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.company_name }}</td>
+      <td>{{ item.position }}</td>
+      <td>{{ item.student.username }}</td>
+      <td>{{ item.start_date }}</td>
+      <td>{{ item.end_date }}</td>
+      <td>{{ item.status }}</td>
+      <td>
+        <form method="post" action="/internships/{{ item.id }}/status/APPROVED/" style="display:inline;">{% csrf_token %}<button type="submit">Approve</button></form>
+        <form method="post" action="/internships/{{ item.id }}/status/REJECTED/" style="display:inline;">{% csrf_token %}<button type="submit">Reject</button></form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="8">No internship requests yet.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
