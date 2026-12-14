@@ -1,3 +1,4 @@
+# internships/views.py
 from django.contrib.auth import get_user_model
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
@@ -46,8 +47,14 @@ def internship_update_status_web(request, pk, new_status):
 
 # --- Lab 06 DRF Generic Views ---
 class InternshipRequestListCreateView(generics.ListCreateAPIView):
-    queryset = InternshipRequest.objects.all()
     serializer_class = InternshipRequestSerializer
+
+    def get_queryset(self):
+        queryset = InternshipRequest.objects.all().order_by('-created_at')
+        status_param = self.request.query_params.get('status')
+        if status_param:
+            queryset = queryset.filter(status=status_param.strip().upper())
+        return queryset
 
     def perform_create(self, serializer):
         actor = _resolve_actor(self.request.user)
